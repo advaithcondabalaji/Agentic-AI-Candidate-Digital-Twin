@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Twin Profile</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f6f9; padding: 40px; color: #333;">
+
+    <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <a href="/" style="color: #3498db; text-decoration: none; font-weight: bold;">← Back to Candidate List</a>
+
+        <div style="border-bottom: 2px solid #eee; margin-top: 20px; padding-bottom: 15px;">
+            <h1 style="margin: 0; color: #2c3e50;">{{ candidate.name }}</h1>
+            <p style="margin: 5px 0 0 0; color: #7f8c8d; font-size: 18px;">{{ candidate.role }}</p>
+        </div>
+
+        <div style="margin: 20px 0; font-size: 16px; line-height: 1.6;">
+            <p><strong>Experience Level:</strong> {{ candidate.experience_years }} Years</p>
+            <p><strong>Availability:</strong> {{ candidate.availability }}</p>
+            <p><strong>Communication Score:</strong> {{ candidate.communication }}/100</p>
+        </div>
+
+        {% if candidate.skills %}
+        <div style="margin: 20px 0; border-top: 1px solid #eee; padding-top: 15px;">
+            <h3 style="color: #2c3e50; margin-bottom: 10px;">Technical Skills</h3>
+            <ul style="padding-left: 20px; line-height: 1.8;">
+                {% if candidate.skills.java %}<li><strong>Java:</strong> {{ candidate.skills.java }}/100</li>{% endif %}
+                {% if candidate.skills.spring_boot %}<li><strong>Spring Boot:</strong> {{ candidate.skills.spring_boot }}/100</li>{% endif %}
+                {% if candidate.skills.aws %}<li><strong>AWS:</strong> {{ candidate.skills.aws }}/100</li>{% endif %}
+                {% if candidate.skills.sql %}<li><strong>SQL:</strong> {{ candidate.skills.sql }}/100</li>{% endif %}
+                {% if candidate.skills.python %}<li><strong>Python:</strong> {{ candidate.skills.python }}/100</li>{% endif %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div style="margin-top: 30px;">
+           <a href="/loading/{{ candidate.id }}" style="display: block; text-align: center; padding: 12px; background-color: #e67e22; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 16px; margin-top: 20px;"> Find Matches Similar to {{candidate.name}} </a>
+    </div>
+
+</body>
+</html>

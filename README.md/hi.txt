@@ -1,0 +1,5 @@
+Agentic AI Candidate Digital Twin
+
+A 4-week proof of concept that uses Agentic AI to help recruiters discover candidates similar to a selected individual. The application compares candidate profiles based on skills, experience, communication, and availability, ranks the best matches, explains the reasoning behind each match, and recommends the next hiring action.
+
+Tech Stack: Python, HTML, JSON, FastAPI (planned), OpenAI API (planned)

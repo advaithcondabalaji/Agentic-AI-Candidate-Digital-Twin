@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Match Insight</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f6f9; padding: 40px; color: #333; }
+        .card { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .ai-box { background-color: #f8f9fa; border-left: 4px solid #e67e22; padding: 20px; margin: 25px 0; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <a href="javascript:history.back()">← Back</a>
+        
+        <h2>Match Insight: {{ target.name }} vs {{ match.name }}</h2>
+        
+        <div class="ai-box">
+            <h4>AI Analyst Report</h4>
+            <p>{{ ai_insight }}</p>
+        </div>
+
+        <h3>Technical Skill Gap</h3>
+        {% for skill, gap in gaps.items() %}
+        <div>
+            <strong>{{ skill }}</strong>: {{ gap }} point gap
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
